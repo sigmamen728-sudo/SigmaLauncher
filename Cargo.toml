@@ -1,0 +1,55 @@
+[package]
+name = "sigma_launcher"
+version = "0.0.1-alpha"
+edition = "2021"
+description = "SigmaLauncher - Open-Source, Pure-Rust, Low-Data Minecraft Launcher (PrismLauncher Architecture)"
+authors = ["sigmamen728-sudo"]
+license = "MIT"
+repository = "https://github.com/sigmamen728-sudo/SigmaLauncher"
+readme = "README.md"
+
+[[bin]]
+name = "SigmaLauncher"
+path = "src/main.rs"
+
+[dependencies]
+# Pure-Rust GUI
+eframe = { version = "0.29", default-features = false, features = ["default_fonts", "glow", "persistence"] }
+egui = "0.29"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif"] }
+
+# Async runtime & HTTP (pure Rust TLS + gzip/brotli compression for minimal data usage)
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "process", "fs", "net", "io-util"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "gzip", "brotli", "deflate", "stream"] }
+
+# Serialization & data
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Cryptography & integrity (SHA1 verification for cache deduplication)
+sha1 = "0.10"
+hex = "0.4"
+
+# Archives (natives extraction, .mrpack / CurseForge modpacks, Java JRE zip, world backups)
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+# System utilities
+directories = "5"
+chrono = { version = "0.4", features = ["serde"] }
+open = "5"
+rfd = "0.15"
+sysinfo = { version = "0.31", default-features = false, features = ["system"] }
+futures-util = "0.3"
+anyhow = "1"
+urlencoding = "2"
+base64 = "0.22"
+
+[build-dependencies]
+image = { version = "0.25", default-features = false, features = ["png", "ico"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

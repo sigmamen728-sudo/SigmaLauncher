@@ -1,0 +1,6 @@
+/target
+**/*.rs.bk
+*.pdb
+*.sigma_tmp
+SigmaLauncherData/
+dist/
